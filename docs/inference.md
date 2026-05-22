@@ -10,6 +10,11 @@ This document summarizes how inference runs for a single instance.
 python -m refactoring_benchmark.cli.inference
 ```
 
+## Batch selection
+- Use `--instances N` to limit the batch size.
+- Use `--start-index K` to start at row `K` in `instances.csv`.
+- The harness runs the contiguous slice `instances[K : K + N]`.
+
 ## Phases
 1. **Skip check**
    - If `prediction.diff` exists and `--force` is not set, the instance is skipped.

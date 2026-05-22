@@ -7,6 +7,11 @@ The evaluation phase applies an agent’s patch, runs tests, and executes rule c
 python -m refactoring_benchmark.cli.evaluate
 ```
 
+## Batch selection
+- Use `--instances N` to limit the batch size.
+- Use `--start-index K` to start at row `K` in `instances.csv`.
+- The harness evaluates the contiguous slice `instances[K : K + N]`.
+
 ## What it does
 1. **Locate outputs** for each instance + agent.
 2. **Test evaluation** (`refactoring_benchmark/bootstrap/entrypoint.sh eval_test`)

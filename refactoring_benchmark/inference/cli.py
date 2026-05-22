@@ -24,6 +24,13 @@ def parse_args() -> argparse.Namespace:
     )
 
     parser.add_argument(
+        "--start-index",
+        type=int,
+        default=0,
+        help="Zero-based start index into the CSV before taking --instances rows",
+    )
+
+    parser.add_argument(
         "--instances-csv",
         type=Path,
         default=Path("./instances.csv"),
@@ -121,6 +128,8 @@ def parse_args() -> argparse.Namespace:
     args = parser.parse_args()
     if args.plan and args.multiplan:
         parser.error("Cannot enable both --plan and --multiplan simultaneously")
+    if args.start_index < 0:
+        parser.error("--start-index must be >= 0")
     if args.plan_step_max_attempts <= 0:
         parser.error("--plan-step-max-attempts must be > 0")
 

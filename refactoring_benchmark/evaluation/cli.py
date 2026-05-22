@@ -24,6 +24,13 @@ def parse_args() -> argparse.Namespace:
     )
 
     parser.add_argument(
+        "--start-index",
+        type=int,
+        default=0,
+        help="Zero-based start index into the CSV before taking --instances rows",
+    )
+
+    parser.add_argument(
         "--instances-csv",
         type=Path,
         default=Path("./instances.csv"),
@@ -97,6 +104,9 @@ def parse_args() -> argparse.Namespace:
     )
 
     args = parser.parse_args()
+
+    if args.start_index < 0:
+        parser.error("--start-index must be >= 0")
 
     # Convert paths to absolute
     args.instances_csv = args.instances_csv.resolve()

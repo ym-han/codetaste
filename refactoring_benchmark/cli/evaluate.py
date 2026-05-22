@@ -47,10 +47,22 @@ def main():
 
     logger.info(f"Loaded {len(instances)} instances from {args.instances_csv}")
 
-    # Select subset of instances based on --instances flag
-    instances_to_run = instances[: args.instances]
-    if len(instances_to_run) < len(instances):
-        logger.info(f"Evaluating first {len(instances_to_run)} instances (--instances={args.instances})")
+    # Select subset of instances based on --start-index and --instances flags
+    end_index = args.start_index + args.instances
+    instances_to_run = instances[args.start_index:end_index]
+    if not instances_to_run:
+        logger.warning(
+            f"No instances selected for --start-index={args.start_index} "
+            f"and --instances={args.instances} (loaded {len(instances)} rows)"
+        )
+        sys.exit(0)
+
+    if args.start_index > 0 or len(instances_to_run) < len(instances):
+        logger.info(
+            "Evaluating rows "
+            f"[{args.start_index}:{args.start_index + len(instances_to_run)}] "
+            f"(--start-index={args.start_index}, --instances={args.instances})"
+        )
     else:
         logger.info(f"Evaluating all {len(instances_to_run)} instances")
 
